@@ -1,6 +1,8 @@
 # 10-r9-5900h-win11-drivers（R9 5900H 在 Win11 上需要的补丁与驱动）
 
-AMD Ryzen 9 5900H（Cezanne，8 核 16 线程，Vega 8 核显 `1002:1638`）跑 Windows 11 需要哪些驱动、哪些补丁的实测清单。分两种场景：**裸机直装 Win11** 和 **PVE 虚拟机 + Vega 8 直通**（本机实际用法）。结论来自 2026 年 11–12 月在本机上的完整装机、蓝屏、黑屏、驱动重装实测，不是抄通用教程。
+> **备注：我们的主机是灵域 R9 5900H 迷你主机。** 本仓库全部实测结论都来自这台灵域主机。
+
+灵域 R9 5900H 迷你主机（AMD Ryzen 9 5900H，Cezanne，8 核 16 线程，Vega 8 核显 `1002:1638`）跑 Windows 11 需要哪些驱动、哪些补丁的实测清单。分两种场景：**裸机直装 Win11** 和 **PVE 虚拟机 + Vega 8 直通**（本机实际用法）。结论来自 2026 年 11–12 月在本机上的完整装机、蓝屏、黑屏、驱动重装实测，不是抄通用教程。
 
 **English summary:** Field-tested driver and patch checklist for Windows 11 on an AMD Ryzen 9 5900H mini PC (Cezanne, Vega 8 iGPU `1002:1638`), covering both bare-metal installs and the Proxmox VE VM with iGPU passthrough setup actually used here. Key findings: the verified-stable graphics driver is **31.0.21925.1001 (Adrenalin 26.5.2)**; Adrenalin 26.11.2 blue-screened this machine on install — do not use it here; passthrough needs the gnif/vendor-reset patch mapping device `0x1638` to the **VEGA10** reset routine (upstream maps it to NAVI10), plus `pcie=1,x-vga=1`, a GOP ROM on the audio function, and hypervisor hiding; VirtIO storage/NIC drivers must be loaded during Windows setup or the disk is invisible. Driver binaries are not redistributed here — official download links only.
 
@@ -63,7 +65,7 @@ Win11 原生镜像装到这台机器上，以下驱动**默认缺失或版本不
 
 - CPU：AMD Ryzen 9 5900H（Zen 3 / Cezanne，8C/16T）
 - 核显：AMD Radeon Graphics（Vega 8，`1002:1638`，无独显，显存共享内存）
-- 形态：迷你主机，64GB 内存，1TB NVMe
+- 主机：**灵域 R9 5900H 迷你主机**，64GB 内存，1TB NVMe
 - 实际用法：Proxmox VE 宿主机，Win11 在虚机里跑，Vega 8 + HDMI 音频 + USB 控制器直通给 Win11，接电视当显示器
 - 姊妹项目：[03-r9-5900h-macos-pve-notes](https://github.com/Eirco518/03-r9-5900h-macos-pve-notes)（同一台机器装 macOS 的记录，已放弃）
 

@@ -59,6 +59,7 @@ Win11 原生镜像装到这台机器上，以下驱动**默认缺失或版本不
 
 - [docs/DRIVERS.md](docs/DRIVERS.md) — 驱动清单：裸机 / 虚机分别装什么、版本、官方下载地址、安装顺序、踩过的坑
 - [docs/PATCHES.md](docs/PATCHES.md) — 补丁清单：宿主机 vendor-reset 补丁、虚机配置补丁、Win11 本身的设置项
+- [docs/UBUNTU.md](docs/UBUNTU.md) — Ubuntu 驱动与直通补丁：这台机器最早装的系统，核显直通第一次在 Ubuntu 上打通的完整记录（驱动开箱即用，补丁全在宿主机侧）
 - [AGENTS.md](AGENTS.md) — 给其他 AI 助手的操作须知（哪些版本不要再试）
 
 ## 硬件背景

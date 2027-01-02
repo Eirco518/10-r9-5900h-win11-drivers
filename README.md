@@ -1,4 +1,20 @@
-# 10-r9-5900h-win11-drivers（R9 5900H 在 Win11 上需要的补丁与驱动）
+<div align="center">
+
+# 灵域 R9 5900H Win11 驱动与补丁
+
+**裸机 + PVE直通 · 全部本机实测结论**
+
+哪些驱动能用、哪些会蓝屏黑屏，一次说清
+
+![10号项目 · 真机实测](https://img.shields.io/badge/10%E5%8F%B7%E9%A1%B9%E7%9B%AE%20%C2%B7%20%E7%9C%9F%E6%9C%BA%E5%AE%9E%E6%B5%8B-orange?style=for-the-badge)
+
+![CPU](https://img.shields.io/badge/CPU-Ryzen%209%205900H-red) ![Windows](https://img.shields.io/badge/Windows-11-blue) ![PVE](https://img.shields.io/badge/PVE-passthrough-orange)
+
+[驱动清单](docs/DRIVERS.md) · [补丁清单](docs/PATCHES.md) · [Ubuntu记录](docs/UBUNTU.md)
+
+作者 / Author: Eirco518 · X: @EircosaiboAI
+
+</div>
 
 > **备注：我们的主机是灵域 R9 5900H 迷你主机。** 本仓库全部实测结论都来自这台灵域主机。
 
